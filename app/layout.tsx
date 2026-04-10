@@ -1,21 +1,21 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { JetBrains_Mono, Sora } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const sora = Sora({
+  variable: '--font-sora',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: 'Sávio Palácio Fontes | Software House',
+  title: 'Sávio Palácio Fontes | Fontes Dev',
   description:
-    'Transformamos ideias complexas em produtos digitais escaláveis e eficientes. Desenvolvimento mobile, web, APIs, automação e infraestrutura.',
+    'A Fontes Dev tem o foco em resolver problemas reais de pessoas reais, utilizando a tecnologia como ferramenta para criar soluções inovadoras e impactantes.',
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
   return (
     <html
       lang='pt-BR'
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sora.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className='min-h-full flex flex-col'>{children}</body>
     </html>

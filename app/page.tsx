@@ -1,10 +1,25 @@
 import Image from 'next/image';
 
+const metrics = [
+  {
+    value: 'Apps, web e automação',
+    label: 'Entrega orientada a produto e operação, não apenas código.',
+  },
+  {
+    value: 'Stack moderna',
+    label: 'React, Next.js, mobile, APIs, Docker e integrações com IA.',
+  },
+  {
+    value: 'Parceria técnica',
+    label: 'Planejamento, execução e evolução contínua para o negócio crescer.',
+  },
+];
+
 const services = [
   {
-    title: 'Aplicativos Mobile',
+    title: 'Aplicativos que viram operação',
     description:
-      'Criação, manutenção e publicação de apps com React Native e Flutter. Presença garantida na App Store e Google Play.',
+      'Projetos mobile com foco em usabilidade, deploy e manutenção contínua para equipes que precisam operar no campo ou vender melhor.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -24,9 +39,9 @@ const services = [
     tags: ['React Native', 'Flutter', 'iOS', 'Android'],
   },
   {
-    title: 'Sistemas Web & Dashboards',
+    title: 'Sistemas web com visão de negócio',
     description:
-      'Plataformas robustas com React, Next.js, Vue.js e Angular. Painéis inteligentes para tomada de decisão baseada em dados.',
+      'Dashboards, painéis internos e portais que substituem planilhas, centralizam dados e deixam decisões mais rápidas.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -46,9 +61,9 @@ const services = [
     tags: ['React', 'Next.js', 'Vue.js', 'Angular'],
   },
   {
-    title: 'APIs & Back-end Escalável',
+    title: 'Back-end pensado para escalar',
     description:
-      'Ecossistemas seguros e rápidos com Node.js, Python (Django) e PHP (Laravel). Performance, segurança e integração fluida.',
+      'APIs e integrações seguras para conectar sistemas, automatizar fluxos e sustentar crescimento sem gargalos operacionais.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -68,9 +83,9 @@ const services = [
     tags: ['Node.js', 'Django', 'Laravel'],
   },
   {
-    title: 'Automação & Inteligência',
+    title: 'Automação com impacto real',
     description:
-      'Automação de fluxos com N8N: disparos via WhatsApp, integração de CRM e redução de custo operacional.',
+      'Integrações com N8N, CRM, WhatsApp e fluxos inteligentes para reduzir tarefas manuais e acelerar o time.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -90,9 +105,9 @@ const services = [
     tags: ['N8N', 'WhatsApp', 'CRM'],
   },
   {
-    title: 'Infraestrutura & DevOps',
+    title: 'Infraestrutura para crescer com segurança',
     description:
-      'Ambientes isolados e seguros com Docker e Portainer. Escalabilidade e manutenção contínua em servidores VPS.',
+      'Ambientes organizados com Docker, Portainer e VPS para deploy previsível, monitoramento e continuidade.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -112,9 +127,9 @@ const services = [
     tags: ['Docker', 'Portainer', 'VPS'],
   },
   {
-    title: 'Qualidade & Performance',
+    title: 'Qualidade que protege conversão',
     description:
-      'Testes automatizados com Cypress e Jest. SEO e Web Vitals para landing pages que convertem e ranqueiam.',
+      'Testes, performance e SEO para garantir estabilidade técnica e experiência fluida em produtos e landing pages.',
     icon: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
@@ -135,274 +150,383 @@ const services = [
   },
 ];
 
+const technologies = [
+  'React',
+  'Next.js',
+  'React Native',
+  'Flutter',
+  'Node.js',
+  'Django',
+  'Laravel',
+  'Docker',
+  'N8N',
+  'PostgreSQL',
+  'TypeScript',
+  'Cypress',
+];
+
+const differentiators = [
+  {
+    title: 'Condução técnica próxima',
+    description:
+      'A foto entra como assinatura visual porque a proposta aqui é pessoal: você fala direto com quem projeta e entrega a solução.',
+  },
+  {
+    title: 'Experiência em operações reais',
+    description:
+      'Projetos de logística, gestão interna e automação deram repertório para lidar com processos críticos e metas concretas.',
+  },
+  {
+    title: 'Entrega orientada a clareza',
+    description:
+      'Menos discurso genérico de software house e mais foco em arquitetura, prioridade, prazo e resultado mensurável.',
+  },
+  {
+    title: 'Evolução contínua',
+    description:
+      'O produto nasce com estrutura para crescer: manutenção, refino de UX, integrações e novas funcionalidades sem retrabalho.',
+  },
+];
+
 const projects = [
   {
     name: 'Preço do Gás',
-    description: 'Sistema de logística de grande escala',
+    category: 'Aplicativo de logística e vendas',
+    description:
+      'Fluxo mobile para operação em campo, acompanhamento comercial e escala de atendimento.',
+    outcome:
+      'Mais velocidade na rotina operacional e melhor visibilidade do processo.',
   },
   {
     name: 'Branco & Oliveira',
-    description: 'Solução de gestão interna empresarial',
+    category: 'Dashboard de gestão interna',
+    description:
+      'Painel para centralizar indicadores, rotinas internas e acompanhamento de produtividade.',
+    outcome:
+      'Menos controle pulverizado e mais decisão baseada em dados confiáveis.',
   },
 ];
 
 export default function Home() {
   return (
-    <div className='flex flex-col flex-1 items-center font-sans'>
-      {/* Hero */}
-      <section className='w-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 dark:from-black dark:via-zinc-900 dark:to-black'>
-        <div className='mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-24 md:flex-row md:gap-16 md:py-32'>
-          <div className='relative shrink-0'>
-            <div className='absolute -inset-1 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-400 blur-sm' />
-            <Image
-              src='/profile.webp'
-              alt='Sávio Palácio Fontes'
-              width={180}
-              height={180}
-              priority
-              className='relative rounded-full object-cover ring-2 ring-white/10'
-            />
-          </div>
+    <div className='flex min-h-screen flex-col overflow-x-hidden bg-transparent text-white'>
+      <section className='relative isolate w-full overflow-hidden'>
+        <div className='absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,rgba(34,117,255,0.2),transparent_30%),radial-gradient(circle_at_80%_10%,rgba(0,225,255,0.16),transparent_25%),linear-gradient(180deg,#09111f_0%,#060c16_52%,#04070e_100%)]' />
+        <div className='absolute inset-x-0 bottom-0 -z-10 h-64 bg-[linear-gradient(180deg,transparent_0%,rgba(4,7,14,0.95)_100%)]' />
+        <div className='absolute left-0 top-24 -z-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl' />
+        <div className='absolute right-0 top-12 -z-10 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl' />
 
-          <div className='flex flex-col items-center gap-5 text-center md:items-start md:text-left'>
-            <span className='inline-block rounded-full bg-emerald-500/10 px-4 py-1.5 text-sm font-medium tracking-wide text-emerald-400'>
-              Software House
-            </span>
-            <h1 className='text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl'>
-              Transformamos ideias em{' '}
-              <span className='bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent'>
-                produtos digitais
+        <div className='mx-auto flex max-w-7xl flex-col px-6 pb-20 pt-6 md:px-10 lg:px-12'>
+          <header className='mb-16 flex flex-wrap items-center justify-between gap-6 rounded-full border border-white/10 bg-white/5 px-5 py-4 backdrop-blur-xl'>
+            <a href='#inicio' className='flex flex-col leading-none'>
+              <span className='text-xl font-semibold tracking-[0.24em] text-white'>
+                FONTES <span className='text-cyan-400'>DEV</span>
               </span>
-            </h1>
-            <p className='max-w-lg text-lg leading-relaxed text-zinc-400'>
-              Soluções escaláveis e eficientes. Experiência consolidada em
-              diversas frentes do desenvolvimento de software.
-            </p>
-            <div className='flex flex-wrap gap-3 pt-2'>
-              <a
-                href='https://www.linkedin.com/in/s%C3%A1vio-pal%C3%A1cio-fontes-3924aa16b/'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-600'
-              >
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  fill='currentColor'
-                  viewBox='0 0 24 24'
-                  className='size-4'
-                >
-                  <path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.978 0 1.778-.773 1.778-1.729V1.729C24 .774 23.2 0 22.222 0h.003z' />
-                </svg>
-                LinkedIn
-              </a>
+              <span className='mt-1 text-xs uppercase tracking-[0.34em] text-slate-400'>
+                Soluções digitais
+              </span>
+            </a>
+            <nav className='flex flex-wrap items-center gap-5 text-sm font-medium text-slate-300'>
               <a
                 href='#servicos'
-                className='inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/5'
+                className='transition-colors hover:text-cyan-300'
               >
-                Conheça nossos serviços
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  fill='none'
-                  viewBox='0 0 24 24'
-                  strokeWidth={2}
-                  stroke='currentColor'
-                  className='size-4'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    d='M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3'
-                  />
-                </svg>
+                Serviços
               </a>
+              <a
+                href='#diferenciais'
+                className='transition-colors hover:text-cyan-300'
+              >
+                Diferenciais
+              </a>
+              <a
+                href='#projetos'
+                className='transition-colors hover:text-cyan-300'
+              >
+                Cases
+              </a>
+              <a
+                href='#contato'
+                className='transition-colors hover:text-cyan-300'
+              >
+                Contato
+              </a>
+            </nav>
+          </header>
+
+          <div id='inicio' className='flex flex-col items-center gap-14'>
+            <div className='max-w-5xl'>
+              <span className='inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-200'>
+                Liderança técnica com rosto e assinatura
+              </span>
+              <h1 className='mt-6 max-w-xl text-5xl font-semibold leading-[0.94] tracking-tight text-white sm:text-6xl lg:text-7xl'>
+                Software para operar melhor, vender mais e crescer com clareza.
+              </h1>
+              <p className='mt-6 max-w-xl text-lg leading-8 text-slate-300 sm:text-xl'>
+                A Fontes Dev transforma demanda de negócio em produto digital.
+                Sistemas web, aplicativos, APIs e automações com uma direção
+                mais humana, direta e orientada a resultado.
+              </p>
+
+              <div className='mt-8 flex flex-col gap-4 sm:flex-row'>
+                <a
+                  href='https://www.linkedin.com/in/s%C3%A1vio-pal%C3%A1cio-fontes-3924aa16b/'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#189dff_0%,#6b61ff_52%,#b64dff_100%)] px-7 py-4 text-sm font-semibold text-white shadow-[0_16px_50px_rgba(44,118,255,0.28)] transition-transform hover:-translate-y-0.5'
+                >
+                  Solicitar orçamento gratuito
+                </a>
+                <a
+                  href='#servicos'
+                  className='inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-white/5 px-7 py-4 text-sm font-semibold text-slate-100 backdrop-blur-sm transition-colors hover:bg-white/10'
+                >
+                  Ver especialidades
+                </a>
+              </div>
+
+              <div className='mt-10 grid gap-4 md:grid-cols-3'>
+                {metrics.map((metric) => (
+                  <div
+                    key={metric.value}
+                    className='rounded-3xl border border-white/10 bg-white/6 p-5 backdrop-blur-md'
+                  >
+                    <p className='text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300'>
+                      {metric.value}
+                    </p>
+                    <p className='mt-3 text-sm leading-6 text-slate-300'>
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services */}
-      <section id='servicos' className='w-full bg-white dark:bg-zinc-950'>
-        <div className='mx-auto max-w-6xl px-6 py-20 md:py-28'>
-          <div className='mb-14 text-center'>
-            <h2 className='text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl'>
-              Principais Áreas de Atuação
+      <section className='w-full border-y border-white/8 bg-[rgba(4,9,17,0.76)] backdrop-blur-xl'>
+        <div className='mx-auto max-w-7xl px-6 py-8 md:px-10 lg:px-12'>
+          <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
+            <p className='text-sm font-semibold uppercase tracking-[0.32em] text-slate-400'>
+              Tecnologias que sustentam operações digitais
+            </p>
+            <div className='flex flex-wrap gap-3'>
+              {technologies.map((technology) => (
+                <span
+                  key={technology}
+                  className='rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200'
+                >
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id='servicos' className='w-full'>
+        <div className='mx-auto max-w-7xl px-6 py-24 md:px-10 lg:px-12'>
+          <div className='mb-14 max-w-3xl'>
+            <p className='text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300'>
+              Nossos serviços
+            </p>
+            <h2 className='mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl'>
+              Estrutura completa para tirar um produto do papel e sustentar
+              crescimento.
             </h2>
-            <p className='mt-3 text-lg text-zinc-500 dark:text-zinc-400'>
-              Cobertura completa do ciclo de desenvolvimento de software
+            <p className='mt-5 text-lg leading-8 text-slate-300'>
+              A proposta visual agora conversa com um cliente mais maduro: menos
+              promessas amplas, mais clareza sobre onde a Fontes Dev entra e
+              como isso melhora a operação da empresa.
             </p>
           </div>
 
-          <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+          <div className='grid gap-6 md:grid-cols-2 xl:grid-cols-3'>
             {services.map((service) => (
-              <div
+              <article
                 key={service.title}
-                className='group rounded-2xl border border-zinc-200 bg-zinc-50 p-6 transition-all hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-500/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-500/40'
+                className='group rounded-[1.8rem] border border-white/10 bg-[linear-gradient(180deg,rgba(11,23,39,0.92),rgba(6,13,24,0.94))] p-7 shadow-[0_10px_60px_rgba(2,8,24,0.45)] transition-transform hover:-translate-y-1 hover:border-cyan-400/30'
               >
-                <div className='mb-4 inline-flex rounded-xl bg-emerald-500/10 p-3 text-emerald-500'>
+                <div className='mb-6 inline-flex rounded-2xl border border-cyan-400/15 bg-cyan-400/10 p-3 text-cyan-300'>
                   {service.icon}
                 </div>
-                <h3 className='mb-2 text-lg font-semibold text-zinc-900 dark:text-white'>
+                <h3 className='max-w-xs text-2xl font-semibold leading-tight text-white'>
                   {service.title}
                 </h3>
-                <p className='mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                <p className='mt-4 text-sm leading-7 text-slate-300'>
                   {service.description}
                 </p>
-                <div className='flex flex-wrap gap-1.5'>
+                <div className='mt-6 flex flex-wrap gap-2'>
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className='rounded-full bg-zinc-200/70 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                      className='rounded-full border border-white/8 bg-white/6 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-slate-200'
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Us */}
-      <section className='w-full bg-zinc-50 dark:bg-zinc-900/50'>
-        <div className='mx-auto max-w-6xl px-6 py-20 md:py-28'>
-          <div className='mb-14 text-center'>
-            <h2 className='text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl'>
-              Por que nos escolher?
-            </h2>
+      <section id='diferenciais' className='w-full'>
+        <div className='mx-auto grid max-w-7xl gap-10 px-6 py-8 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 lg:py-10'>
+          <div className='relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(9,20,33,0.95),rgba(7,11,20,0.96))] p-5'>
+            <div className='absolute inset-x-10 top-0 h-28 rounded-full bg-cyan-500/20 blur-3xl' />
+            <div className='relative overflow-hidden rounded-[1.5rem] border border-white/10'>
+              <Image
+                src='/profile.webp'
+                alt='Sávio Palácio Fontes em retrato profissional'
+                width={960}
+                height={960}
+                className='h-[420px] w-full object-cover object-[52%_24%]'
+              />
+            </div>
+            <div className='relative mt-5 rounded-[1.5rem] border border-white/10 bg-white/5 p-5'>
+              <p className='text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300'>
+                Direção da marca
+              </p>
+              <p className='mt-3 text-base leading-7 text-slate-300'>
+                A foto deixa de ser um avatar pequeno e vira o centro da
+                identidade da página: uma software house boutique, liderada por
+                quem realmente executa a estratégia técnica.
+              </p>
+            </div>
           </div>
 
-          <div className='grid gap-8 sm:grid-cols-3'>
-            <div className='flex flex-col items-center gap-4 text-center'>
-              <div className='flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500'>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  fill='none'
-                  viewBox='0 0 24 24'
-                  strokeWidth={1.5}
-                  stroke='currentColor'
-                  className='size-7'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    d='M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0'
-                  />
-                </svg>
-              </div>
-              <h3 className='text-lg font-semibold text-zinc-900 dark:text-white'>
-                Experiência Prática
-              </h3>
-              <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
-                Atuação em projetos reais de grande escala, desde sistemas de
-                logística até soluções de gestão interna.
-              </p>
-            </div>
+          <div>
+            <p className='text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300'>
+              Por que escolher a Fontes Dev
+            </p>
+            <h2 className='mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl'>
+              Uma presença mais pessoal, premium e confiável para vender serviço
+              técnico de alto valor.
+            </h2>
+            <p className='mt-5 max-w-2xl text-lg leading-8 text-slate-300'>
+              Os textos também foram reposicionados: agora a narrativa fala de
+              parceria técnica, visão de produto e impacto operacional, que é o
+              que a referência visual da imagem pede.
+            </p>
 
-            <div className='flex flex-col items-center gap-4 text-center'>
-              <div className='flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500'>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  fill='none'
-                  viewBox='0 0 24 24'
-                  strokeWidth={1.5}
-                  stroke='currentColor'
-                  className='size-7'
+            <div className='mt-10 grid gap-5 md:grid-cols-2'>
+              {differentiators.map((item, index) => (
+                <article
+                  key={item.title}
+                  className='rounded-[1.7rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md'
                 >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    d='M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6'
-                  />
-                </svg>
-              </div>
-              <h3 className='text-lg font-semibold text-zinc-900 dark:text-white'>
-                Foco no Negócio
-              </h3>
-              <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
-                Não apenas escrevemos código; entendemos a regra de negócio para
-                entregar soluções que resolvem problemas reais.
-              </p>
-            </div>
-
-            <div className='flex flex-col items-center gap-4 text-center'>
-              <div className='flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500'>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  fill='none'
-                  viewBox='0 0 24 24'
-                  strokeWidth={1.5}
-                  stroke='currentColor'
-                  className='size-7'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    d='M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342'
-                  />
-                </svg>
-              </div>
-              <h3 className='text-lg font-semibold text-zinc-900 dark:text-white'>
-                Histórico de Excelência
-              </h3>
-              <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
-                Formação sólida com destaque acadêmico em tecnologias emergentes
-                como Blockchain.
-              </p>
+                  <span className='text-sm font-semibold uppercase tracking-[0.28em] text-cyan-300'>
+                    0{index + 1}
+                  </span>
+                  <h3 className='mt-4 text-xl font-semibold text-white'>
+                    {item.title}
+                  </h3>
+                  <p className='mt-3 text-sm leading-7 text-slate-300'>
+                    {item.description}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Projects */}
-      <section className='w-full bg-white dark:bg-zinc-950'>
-        <div className='mx-auto max-w-6xl px-6 py-20 md:py-28'>
-          <div className='mb-14 text-center'>
-            <h2 className='text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl'>
-              Projetos em Destaque
+      <section id='projetos' className='w-full'>
+        <div className='mx-auto max-w-7xl px-6 py-24 md:px-10 lg:px-12'>
+          <div className='mb-14 max-w-3xl'>
+            <p className='text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300'>
+              Cases de sucesso
+            </p>
+            <h2 className='mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl'>
+              Experiência em projetos que exigem confiabilidade, leitura de
+              processo e boa execução técnica.
             </h2>
           </div>
 
-          <div className='mx-auto grid max-w-2xl gap-6 sm:grid-cols-2'>
-            {projects.map((project) => (
-              <div
+          <div className='grid gap-6 xl:grid-cols-2'>
+            {projects.map((project, index) => (
+              <article
                 key={project.name}
-                className='rounded-2xl border border-zinc-200 p-8 text-center dark:border-zinc-800'
+                className='overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,21,38,0.95),rgba(5,10,18,0.95))]'
               >
-                <h3 className='text-xl font-semibold text-zinc-900 dark:text-white'>
-                  {project.name}
-                </h3>
-                <p className='mt-2 text-sm text-zinc-500 dark:text-zinc-400'>
-                  {project.description}
-                </p>
-              </div>
+                <div className='grid gap-0 lg:grid-cols-[0.9fr_1.1fr]'>
+                  <div className='relative min-h-[280px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r'>
+                    <div className='absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(63,157,255,0.28),transparent_30%),linear-gradient(135deg,#0d1f38_0%,#091120_100%)]' />
+                    <div className='absolute left-8 top-8 h-48 w-24 rounded-[1.7rem] border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04))] shadow-[0_20px_60px_rgba(2,6,23,0.6)]' />
+                    <div className='absolute left-20 top-14 h-40 w-52 rounded-[1.5rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.03))] shadow-[0_20px_60px_rgba(2,6,23,0.7)]' />
+                    <div className='absolute bottom-6 left-8 right-8'>
+                      <span className='inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200'>
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className='p-8'>
+                    <p className='text-sm font-semibold uppercase tracking-[0.26em] text-slate-400'>
+                      Case 0{index + 1}
+                    </p>
+                    <h3 className='mt-3 text-3xl font-semibold text-white'>
+                      {project.name}
+                    </h3>
+                    <p className='mt-5 text-sm leading-7 text-slate-300'>
+                      {project.description}
+                    </p>
+                    <div className='mt-6 rounded-[1.5rem] border border-white/10 bg-white/5 p-5'>
+                      <p className='text-xs font-semibold uppercase tracking-[0.24em] text-cyan-300'>
+                        Resultado percebido
+                      </p>
+                      <p className='mt-3 text-sm leading-7 text-slate-200'>
+                        {project.outcome}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Footer / CTA */}
-      <footer className='w-full bg-zinc-900 dark:bg-black'>
-        <div className='mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-16 text-center'>
-          <h2 className='text-2xl font-bold text-white sm:text-3xl'>
-            Vamos construir algo juntos?
-          </h2>
-          <p className='max-w-md text-zinc-400'>
-            Entre em contato e descubra como podemos transformar a sua ideia em
-            um produto digital de sucesso.
-          </p>
-          <a
-            href='https://www.linkedin.com/in/s%C3%A1vio-pal%C3%A1cio-fontes-3924aa16b/'
-            target='_blank'
-            rel='noopener noreferrer'
-            className='inline-flex items-center gap-2 rounded-full bg-emerald-500 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-600'
-          >
-            Entrar em contato
-          </a>
-          <p className='mt-8 text-xs text-zinc-600'>
-            &copy; {new Date().getFullYear()} Sávio Palácio Fontes. Todos os
-            direitos reservados.
-          </p>
+      <footer id='contato' className='w-full pb-10'>
+        <div className='mx-auto max-w-7xl px-6 md:px-10 lg:px-12'>
+          <div className='overflow-hidden rounded-[2.2rem] border border-white/10 bg-[linear-gradient(90deg,#1392ff_0%,#4385ff_40%,#8257ff_72%,#c24fff_100%)] p-[1px] shadow-[0_20px_90px_rgba(32,90,255,0.26)]'>
+            <div className='rounded-[2.15rem] bg-[linear-gradient(180deg,rgba(6,11,21,0.72),rgba(5,9,18,0.92))] px-6 py-14 text-center md:px-10'>
+              <p className='text-sm font-semibold uppercase tracking-[0.32em] text-cyan-200'>
+                Próximo passo
+              </p>
+              <h2 className='mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl'>
+                Pronto para levar sua empresa para um nível mais organizado,
+                automatizado e escalável?
+              </h2>
+              <p className='mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-200/90'>
+                Vamos conversar sobre a estrutura certa para seu produto,
+                processo interno ou nova frente digital. Resposta objetiva, sem
+                empurrar escopo desnecessário.
+              </p>
+              <div className='mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row'>
+                <a
+                  href='https://www.linkedin.com/in/s%C3%A1vio-pal%C3%A1cio-fontes-3924aa16b/'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center justify-center rounded-full bg-[#ffc34d] px-8 py-4 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5'
+                >
+                  Solicitar consultoria gratuita
+                </a>
+                <a
+                  href='#inicio'
+                  className='inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10'
+                >
+                  Voltar ao topo
+                </a>
+              </div>
+              <p className='mt-10 text-xs uppercase tracking-[0.22em] text-slate-300/80'>
+                © {new Date().getFullYear()} Fontes Dev. Soluções digitais com
+                foco em produto, operação e crescimento.
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
